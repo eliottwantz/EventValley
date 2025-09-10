@@ -1,0 +1,109 @@
+//
+//  APIService.swift
+//  EventValley
+//
+//  Created by Eliott on 2025-09-10.
+//
+
+import Foundation
+import SwiftUI
+
+protocol APIServiceProtocol {
+  func fetchArtists() async -> Result<[Artist], NetworkError>
+  func fetchArtist(byId id: Int) async -> Result<Artist, NetworkError>
+  func fetchArtistPerformances(artistId id: Int, dateRange: DateRange) async -> Result<[Performance], NetworkError>
+}
+
+enum NetworkError: Error {
+  case invalidURL
+  case invalidResponse
+  case noData
+  case decodingError(Error)
+  case networkError(Error)
+}
+
+class APIService: APIServiceProtocol {
+  // MARK: - Private properties
+
+  private let baseURL = "https://api.leapmobileinterview.com"
+  private let session = URLSession.shared
+
+  private let dateFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.timeZone = TimeZone(secondsFromGMT: 0)
+    return formatter
+  }()
+
+  private let queryDateFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.dateFormat = "yyyy-MM-dd"
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.timeZone = TimeZone(secondsFromGMT: 0)
+    return formatter
+  }()
+
+  // MARK: - Private Helpers
+
+  private func fetch<T: Decodable>(
+    _ endpoint: String, dateRange: DateRange? = nil, decoder: JSONDecoder = JSONDecoder()
+  ) async -> Result<T, NetworkError> {
+    guard var components = URLComponents(string: "\(baseURL)\(endpoint)") else {
+      return .failure(.invalidURL)
+    }
+    if let dateRange = dateRange {
+      components.queryItems = [
+        URLQueryItem(name: "from", value: queryDateFormatter.string(from: dateRange.from)),
+        URLQueryItem(name: "to", value: queryDateFormatter.string(from: dateRange.to)),
+      ]
+    }
+
+    guard let url = components.url else {
+      return .failure(.invalidURL)
+    }
+
+    do {
+      let (data, response) = try await session.data(from: url)
+      guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
+        return .failure(.invalidResponse)
+      }
+
+      guard !data.isEmpty else {
+        return .failure(.noData)
+      }
+
+      let decoded = try decoder.decode(T.self, from: data)
+      return .success(decoded)
+    } catch let decodingError as DecodingError {
+      return .failure(.decodingError(decodingError))
+    } catch {
+      return .failure(.networkError(error))
+    }
+  }
+
+  // MARK: - Artists
+
+  func fetchArtists() async -> Result<[Artist], NetworkError> {
+    return await fetch("/artists")
+  }
+
+  func fetchArtist(byId id: Int) async -> Result<Artist, NetworkError> {
+    return await fetch("/artists/\(id)")
+  }
+
+  func fetchArtistPerformances(artistId id: Int, dateRange: DateRange) async -> Result<[Performance], NetworkError> {
+    return await fetch("/artists/\(id)/performances", dateRange: dateRange)
+  }
+
+}
+
+struct DateRange {
+  let from: Date
+  let to: Date
+
+  init(from: Date, to: Date) {
+    self.from = from
+    self.to = to
+  }
+}
