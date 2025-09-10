@@ -13,3 +13,17 @@ struct Performance: Codable, Identifiable {
   let venueId: Int
   let date: Date
 }
+
+struct ArtistPerformance: Codable, Identifiable {
+  let id: Int
+  let artistId: Int
+  let venue: Venue
+  let date: Date
+}
+
+struct VenuePerformance: Codable, Identifiable {
+  let id: Int
+  let artist: Artist
+  let venueId: Int
+  let date: Date
+}

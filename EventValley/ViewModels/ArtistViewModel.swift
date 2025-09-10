@@ -11,7 +11,9 @@ import SwiftUI
 @Observable
 class ArtistViewModel {
   var artists = [Artist]()
+  var artistPerformances = [ArtistPerformance]()
   var selectedArtist: Artist?
+
   var isLoading = false
   var error: NetworkError?
 
@@ -35,7 +37,23 @@ class ArtistViewModel {
     case .failure(let error):
       print("ArtistViewModel.fetchArtists error: \(error)")
       self.error = error
-      self.artists = []
+    }
+  }
+
+  @MainActor
+  func fetchArtistPerformances(artistId: Int, dateRange: DateRange) async {
+    isLoading = true
+    defer { isLoading = false }
+
+    let result = await apiService.fetchArtistPerformances(artistId: artistId, dateRange: dateRange)
+
+    switch result {
+    case .success(let performances):
+      self.artistPerformances = performances.sorted { $0.date < $1.date }
+      self.error = nil
+    case .failure(let error):
+      print("ArtistViewModel.fetchArtistPerformances error: \(error)")
+      self.error = error
     }
   }
 

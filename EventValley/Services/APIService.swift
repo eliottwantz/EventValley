@@ -11,7 +11,9 @@ import SwiftUI
 protocol APIServiceProtocol {
   func fetchArtists() async -> Result<[Artist], NetworkError>
   func fetchArtist(byId id: Int) async -> Result<Artist, NetworkError>
-  func fetchArtistPerformances(artistId id: Int, dateRange: DateRange) async -> Result<[Performance], NetworkError>
+  func fetchArtistPerformances(artistId id: Int, dateRange: DateRange) async -> Result<
+    [ArtistPerformance], NetworkError
+  >
 }
 
 enum NetworkError: Error {
@@ -47,7 +49,7 @@ class APIService: APIServiceProtocol {
   // MARK: - Private Helpers
 
   private func fetch<T: Decodable>(
-    _ endpoint: String, dateRange: DateRange? = nil, decoder: JSONDecoder = JSONDecoder()
+    _ endpoint: String, dateRange: DateRange? = nil
   ) async -> Result<T, NetworkError> {
     guard var components = URLComponents(string: "\(baseURL)\(endpoint)") else {
       return .failure(.invalidURL)
@@ -73,6 +75,8 @@ class APIService: APIServiceProtocol {
         return .failure(.noData)
       }
 
+      let decoder = JSONDecoder()
+      decoder.dateDecodingStrategy = .formatted(dateFormatter)
       let decoded = try decoder.decode(T.self, from: data)
       return .success(decoded)
     } catch let decodingError as DecodingError {
@@ -92,18 +96,10 @@ class APIService: APIServiceProtocol {
     return await fetch("/artists/\(id)")
   }
 
-  func fetchArtistPerformances(artistId id: Int, dateRange: DateRange) async -> Result<[Performance], NetworkError> {
+  func fetchArtistPerformances(artistId id: Int, dateRange: DateRange) async -> Result<
+    [ArtistPerformance], NetworkError
+  > {
     return await fetch("/artists/\(id)/performances", dateRange: dateRange)
   }
 
-}
-
-struct DateRange {
-  let from: Date
-  let to: Date
-
-  init(from: Date, to: Date) {
-    self.from = from
-    self.to = to
-  }
 }
