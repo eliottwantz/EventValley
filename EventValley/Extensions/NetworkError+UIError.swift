@@ -13,6 +13,8 @@ extension NetworkError {
       return "Failed to decode data: \(error.localizedDescription)"
     case .networkError(let error):
       return "Network connection error: \(error.localizedDescription)"
+    case .timeout:
+      return "Request timed out. Please check your internet connection and try again."
     }
   }
 }

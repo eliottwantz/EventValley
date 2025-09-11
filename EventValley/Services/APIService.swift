@@ -27,13 +27,19 @@ enum NetworkError: Error {
   case noData
   case decodingError(Error)
   case networkError(Error)
+  case timeout
 }
 
 class APIService: APIServiceProtocol {
   // MARK: - Private properties
 
   private let baseURL = "https://api.leapmobileinterview.com"
-  private let session = URLSession.shared
+  private let session: URLSession = {
+    let config = URLSessionConfiguration.default
+    config.timeoutIntervalForRequest = 10.0
+    config.timeoutIntervalForResource = 10.0
+    return URLSession(configuration: config)
+  }()
 
   private let dateFormatter: DateFormatter = {
     let formatter = DateFormatter()
@@ -87,6 +93,9 @@ class APIService: APIServiceProtocol {
     } catch let decodingError as DecodingError {
       return .failure(.decodingError(decodingError))
     } catch {
+      if (error as NSError).code == NSURLErrorTimedOut {
+        return .failure(.timeout)
+      }
       return .failure(.networkError(error))
     }
   }
