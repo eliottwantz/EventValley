@@ -1,7 +1,7 @@
 import Foundation
 
 extension NetworkError {
-  var uiError: String {
+  var uiError: LocalizedStringResource {
     switch self {
     case .invalidURL:
       return "Invalid URL"
@@ -14,7 +14,7 @@ extension NetworkError {
     case .networkError(let error):
       return "Network connection error: \(error.localizedDescription)"
     case .timeout:
-      return "Request timed out. Please check your internet connection and try again."
+      return "Request timed out. Server might be down. Try again later."
     }
   }
 }

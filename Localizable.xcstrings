@@ -31,6 +31,16 @@
         }
       }
     },
+    "Failed to decode data: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échec lors du décodage des données : %@"
+          }
+        }
+      }
+    },
     "Fetching artist performances" : {
       "localizations" : {
         "fr" : {
@@ -81,6 +91,36 @@
         }
       }
     },
+    "Invalid server response" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse du serveur invalide"
+          }
+        }
+      }
+    },
+    "Invalid URL" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL invalide"
+          }
+        }
+      }
+    },
+    "Network connection error: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreur de connexion réseau: %@"
+          }
+        }
+      }
+    },
     "No artists found" : {
       "localizations" : {
         "fr" : {
@@ -111,6 +151,16 @@
         }
       }
     },
+    "Request timed out. Server might be down. Try again later." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Délai d'attente expiré. Le serveur est peut-être hors service. Réessayez plus tard."
+          }
+        }
+      }
+    },
     "Retry" : {
       "localizations" : {
         "fr" : {
@@ -137,6 +187,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rechercher des lieux"
+          }
+        }
+      }
+    },
+    "The server did not return any data" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur n'a renvoyé aucune donnée"
           }
         }
       }
