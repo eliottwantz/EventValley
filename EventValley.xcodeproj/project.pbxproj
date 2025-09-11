@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		55A6E9B62E73422F000686B2 /* TestPlan.xctestplan in Resources */ = {isa = PBXBuildFile; fileRef = 55A6E9B52E73422F000686B2 /* TestPlan.xctestplan */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		557013A02E71B546007550CF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +31,7 @@
 		557013922E71B544007550CF /* EventValley.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EventValley.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5570139F2E71B546007550CF /* EventValleyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EventValleyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		557013A92E71B546007550CF /* EventValleyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EventValleyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		55A6E9B52E73422F000686B2 /* TestPlan.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestPlan.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +80,7 @@
 		557013892E71B544007550CF = {
 			isa = PBXGroup;
 			children = (
+				55A6E9B52E73422F000686B2 /* TestPlan.xctestplan */,
 				557013942E71B544007550CF /* EventValley */,
 				557013A22E71B546007550CF /* EventValleyTests */,
 				557013AC2E71B546007550CF /* EventValleyUITests */,
@@ -212,6 +218,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				55A6E9B62E73422F000686B2 /* TestPlan.xctestplan in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

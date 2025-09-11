@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "A668F15B-C201-4D83-B441-9DF7CDA37B8D",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:EventValley.xcodeproj",
+        "identifier" : "5570139E2E71B546007550CF",
+        "name" : "EventValleyTests"
+      }
+    }
+  ],
+  "version" : 1
+}
