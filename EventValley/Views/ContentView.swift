@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct ContentView: View {
-  //  @Environment(ArtistViewModel.self) private var artistViewModel
 
   var body: some View {
 

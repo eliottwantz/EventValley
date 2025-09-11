@@ -15,7 +15,9 @@ class ArtistViewModel {
   var selectedArtist: Artist?
 
   var isLoading = false
+  var isLoadingPerformances = false
   var error: NetworkError?
+  var performanceNetworkError: NetworkError?
 
   private let apiService: APIServiceProtocol
 
@@ -42,18 +44,18 @@ class ArtistViewModel {
 
   @MainActor
   func fetchArtistPerformances(artistId: Int, dateRange: DateRange) async {
-    isLoading = true
-    defer { isLoading = false }
+    isLoadingPerformances = true
+    defer { isLoadingPerformances = false }
 
     let result = await apiService.fetchArtistPerformances(artistId: artistId, dateRange: dateRange)
 
     switch result {
     case .success(let performances):
       self.artistPerformances = performances.sorted { $0.date < $1.date }
-      self.error = nil
+      self.performanceNetworkError = nil
     case .failure(let error):
       print("ArtistViewModel.fetchArtistPerformances error: \(error)")
-      self.error = error
+      self.performanceNetworkError = error
     }
   }
 

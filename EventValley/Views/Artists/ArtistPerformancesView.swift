@@ -20,12 +20,12 @@ struct ArtistPerformancesView: View {
             image
               .resizable()
               .scaledToFill()
-              .frame(width: 80, height: 80)
+              .frame(width: 120, height: 120)
               .clipShape(RoundedRectangle(cornerRadius: 12))
           } placeholder: {
             RoundedRectangle(cornerRadius: 12)
               .fill(Color.gray.opacity(0.25))
-              .frame(width: 80, height: 80)
+              .frame(width: 120, height: 120)
               .overlay { ProgressView() }
           }
 
@@ -42,8 +42,8 @@ struct ArtistPerformancesView: View {
       }
 
       // MARK: - Performances Section
-      Section(header: Text("Upcoming Performances")) {
-        if artistViewModel.isLoading {
+      Section("Upcoming Performances") {
+        if artistViewModel.isLoadingPerformances {
           HStack {
             Spacer()
             ProgressView("Fetching artist performances")
@@ -51,7 +51,7 @@ struct ArtistPerformancesView: View {
             Spacer()
           }
           .listRowBackground(Color.clear)
-        } else if let error = artistViewModel.error {
+        } else if let error = artistViewModel.performanceNetworkError {
           ContentUnavailableView {
             Label("Error", systemImage: "exclamationmark.triangle")
           } description: {

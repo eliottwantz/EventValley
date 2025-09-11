@@ -42,25 +42,46 @@ struct ArtistListView: View {
           List {
             ForEach(artistViewModel.artists) { artist in
               NavigationLink(value: artist) {
-                Button {
-                  artistViewModel.selectedArtist = artist
-                } label: {
-                  Text(artist.name)
+                HStack(spacing: 12) {
+                  AsyncImage(url: artist.imageUrl) { image in
+                    image
+                      .resizable()
+                      .scaledToFill()
+                      .frame(width: 80, height: 80)
+                      .clipShape(RoundedRectangle(cornerRadius: 12))
+                  } placeholder: {
+                    RoundedRectangle(cornerRadius: 12)
+                      .fill(Color.gray.opacity(0.3))
+                      .frame(width: 80, height: 80)
+                      .overlay {
+                        ProgressView()
+                          .scaleEffect(0.7)
+                      }
+                  }
+
+                  VStack(alignment: .leading, spacing: 2) {
+                    Text(artist.name)
+                      .font(.headline)
+                      .foregroundColor(.primary)
+
+                    Text(artist.genre)
+                      .font(.subheadline)
+                      .foregroundColor(.secondary)
+                  }
+
                 }
                 .matchedTransitionSource(id: artist.id, in: namespace)
               }
             }
           }
-          .refreshable {
-            await artistViewModel.fetchArtists()
-          }
+          .listStyle(.plain)
         }
       }
+      .navigationTitle("Artists")
       .navigationDestination(for: Artist.self) { artist in
         ArtistPerformancesView(artist: artist)
           .navigationTransition(.zoom(sourceID: artist.id, in: namespace))
       }
-      .navigationTitle("Artists")
       .task {
         await artistViewModel.fetchArtists()
       }
