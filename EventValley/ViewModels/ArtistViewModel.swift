@@ -14,6 +14,7 @@ class ArtistViewModel {
   var artistPerformances = [ArtistPerformance]()
   var selectedArtist: Artist?
   var searchText = ""
+  var selectedGenre: String?
 
   var isLoading = false
   var isLoadingPerformances = false
@@ -22,15 +23,26 @@ class ArtistViewModel {
 
   private let apiService: APIServiceProtocol
 
+  var availableGenres: [String] {
+    let uniqueGenres = Set(artists.map { $0.genre })
+    return Array(uniqueGenres).sorted()
+  }
+
   var filteredArtists: [Artist] {
-    if searchText.isEmpty {
-      return artists
-    } else {
-      return artists.filter { artist in
+    var filtered = artists
+
+    if let selectedGenre = selectedGenre {
+      filtered = filtered.filter { $0.genre == selectedGenre }
+    }
+
+    if !searchText.isEmpty {
+      filtered = filtered.filter { artist in
         artist.name.localizedCaseInsensitiveContains(searchText)
           || artist.genre.localizedCaseInsensitiveContains(searchText)
       }
     }
+
+    return filtered
   }
 
   init(apiService: APIServiceProtocol = APIService()) {

@@ -81,6 +81,29 @@ struct ArtistListView: View {
       }
       .navigationTitle("Artists")
       .searchable(text: $artistViewModel.searchText, prompt: "Search artists or genres")
+      .toolbar {
+        ToolbarItem(placement: .navigationBarTrailing) {
+          Menu {
+            Button {
+              artistViewModel.selectedGenre = nil
+            } label: {
+              Label("All Genres", systemImage: artistViewModel.selectedGenre == nil ? "checkmark" : "")
+            }
+
+            Divider()
+
+            ForEach(artistViewModel.availableGenres, id: \.self) { genre in
+              Button {
+                artistViewModel.selectedGenre = genre
+              } label: {
+                Label(genre, systemImage: artistViewModel.selectedGenre == genre ? "checkmark" : "")
+              }
+            }
+          } label: {
+            Label("Filter", systemImage: "line.3.horizontal.decrease.circle")
+          }
+        }
+      }
       .navigationDestination(for: Artist.self) { artist in
         ArtistPerformancesView(artist: artist)
           .navigationTransition(.zoom(sourceID: artist.id, in: namespace))
