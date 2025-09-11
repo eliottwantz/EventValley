@@ -119,7 +119,6 @@ struct ArtistListView: View {
       .task {
         guard !artistViewModel.hasDoneInitialFetch else { return }
         await artistViewModel.fetchArtists()
-        artistViewModel.hasDoneInitialFetch = true
       }
     }
   }

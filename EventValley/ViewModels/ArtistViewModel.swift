@@ -64,7 +64,9 @@ class ArtistViewModel {
       self.error = nil
     case .failure(let error):
       print("ArtistViewModel.fetchArtists error: \(error)")
+      guard !error.isCancelledError else { return }
       self.error = error
+      hasDoneInitialFetch = true
     }
   }
 

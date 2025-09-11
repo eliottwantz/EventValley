@@ -17,4 +17,14 @@ extension NetworkError {
       return "Request timed out. Server might be down. Try again later."
     }
   }
+
+  var isCancelledError: Bool {
+    switch self {
+    case .networkError(let error):
+      let nsError = error as NSError
+      return nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled
+    default:
+      return false
+    }
+  }
 }

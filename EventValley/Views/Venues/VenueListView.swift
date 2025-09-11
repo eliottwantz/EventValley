@@ -84,7 +84,6 @@ struct VenueListView: View {
       .task {
         guard !venueViewModel.hasDoneInitialFetch else { return }
         await venueViewModel.fetchVenues()
-        venueViewModel.hasDoneInitialFetch = true
       }
     }
   }

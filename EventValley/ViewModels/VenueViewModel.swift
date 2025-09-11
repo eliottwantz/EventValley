@@ -51,7 +51,9 @@ class VenueViewModel {
       self.error = nil
     case .failure(let error):
       print("VenueViewModel.fetchVenues error: \(error)")
+      guard !error.isCancelledError else { return }
       self.error = error
+      hasDoneInitialFetch = true
     }
   }
 
