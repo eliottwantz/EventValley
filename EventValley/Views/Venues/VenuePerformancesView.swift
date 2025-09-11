@@ -16,7 +16,7 @@ struct VenuePerformancesView: View {
       // MARK: - Venue Detail Header
       Section {
         HStack(spacing: 16) {
-          AsyncImage(url: venue.imageUrl) { image in
+          CachedAsyncImage(url: venue.imageUrl) { image in
             image
               .resizable()
               .scaledToFill()
@@ -69,7 +69,7 @@ struct VenuePerformancesView: View {
           ForEach(venueViewModel.venuePerformances) { performance in
             HStack(spacing: 12) {
               // Artist Image
-              AsyncImage(url: performance.artist.imageUrl) { image in
+              CachedAsyncImage(url: performance.artist.imageUrl) { image in
                 image
                   .resizable()
                   .scaledToFill()

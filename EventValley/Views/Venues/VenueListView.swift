@@ -43,7 +43,7 @@ struct VenueListView: View {
             ForEach(venueViewModel.venues) { venue in
               NavigationLink(value: venue) {
                 HStack(spacing: 12) {
-                  AsyncImage(url: venue.imageUrl) { image in
+                  CachedAsyncImage(url: venue.imageUrl) { image in
                     image
                       .resizable()
                       .scaledToFill()

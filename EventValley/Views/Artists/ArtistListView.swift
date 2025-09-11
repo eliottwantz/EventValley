@@ -43,7 +43,7 @@ struct ArtistListView: View {
             ForEach(artistViewModel.artists) { artist in
               NavigationLink(value: artist) {
                 HStack(spacing: 12) {
-                  AsyncImage(url: artist.imageUrl) { image in
+                  CachedAsyncImage(url: artist.imageUrl) { image in
                     image
                       .resizable()
                       .scaledToFill()
