@@ -82,15 +82,40 @@ struct VenuePerformancesView: View {
                   .overlay { ProgressView() }
               }
 
-              VStack(alignment: .leading, spacing: 4) {
+              VStack(alignment: .leading, spacing: 1) {
                 Text(performance.artist.name)
                   .font(.headline)
                 Text(performance.artist.genre)
                   .font(.caption)
-                  .foregroundStyle(.tertiary)
-                Text(performance.date.formatted(date: .abbreviated, time: .shortened))
-                  .font(.subheadline)
                   .foregroundStyle(.secondary)
+                HStack(spacing: 8) {
+                  HStack(spacing: 4) {
+                    Image(systemName: "calendar")
+                      .foregroundStyle(.secondary)
+                      .font(.caption)
+                    Text(performance.date.formatted(date: .abbreviated, time: .omitted))
+                      .font(.caption)
+                      .foregroundStyle(.secondary)
+                  }
+                  .padding(.horizontal, 8)
+                  .padding(.vertical, 4)
+                  .background(.secondary.opacity(0.15))
+                  .clipShape(Capsule())
+
+                  HStack(spacing: 4) {
+                    Image(systemName: "clock")
+                      .foregroundStyle(.secondary)
+                      .font(.caption)
+                    Text(performance.date.formatted(date: .omitted, time: .shortened))
+                      .font(.caption)
+                      .foregroundStyle(.secondary)
+                  }
+                  .padding(.horizontal, 8)
+                  .padding(.vertical, 4)
+                  .background(.secondary.opacity(0.15))
+                  .clipShape(Capsule())
+                }
+                .padding(.top, 3)
               }
               Spacer()
             }
