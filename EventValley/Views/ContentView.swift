@@ -16,7 +16,7 @@ struct ContentView: View {
         ArtistListView()
       }
       Tab("Venues", systemImage: "mappin.and.ellipse") {
-        Text("Venues view")
+        VenueListView()
       }
     }
 

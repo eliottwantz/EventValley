@@ -10,11 +10,13 @@ import SwiftUI
 @main
 struct EventValleyApp: App {
   @State private var artistViewModel = ArtistViewModel()
+  @State private var venueViewModel = VenueViewModel()
 
   var body: some Scene {
     WindowGroup {
       ContentView()
         .environment(artistViewModel)
+        .environment(venueViewModel)
     }
   }
 }

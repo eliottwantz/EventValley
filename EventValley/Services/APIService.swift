@@ -14,6 +14,11 @@ protocol APIServiceProtocol {
   func fetchArtistPerformances(artistId id: Int, dateRange: DateRange) async -> Result<
     [ArtistPerformance], NetworkError
   >
+  func fetchVenues() async -> Result<[Venue], NetworkError>
+  func fetchVenue(byId id: Int) async -> Result<Venue, NetworkError>
+  func fetchVenuePerformances(venueId id: Int, dateRange: DateRange) async -> Result<
+    [VenuePerformance], NetworkError
+  >
 }
 
 enum NetworkError: Error {
@@ -100,6 +105,22 @@ class APIService: APIServiceProtocol {
     [ArtistPerformance], NetworkError
   > {
     return await fetch("/artists/\(id)/performances", dateRange: dateRange)
+  }
+
+  // MARK: - Venues
+
+  func fetchVenues() async -> Result<[Venue], NetworkError> {
+    return await fetch("/venues")
+  }
+
+  func fetchVenue(byId id: Int) async -> Result<Venue, NetworkError> {
+    return await fetch("/venues/\(id)")
+  }
+
+  func fetchVenuePerformances(venueId id: Int, dateRange: DateRange) async -> Result<
+    [VenuePerformance], NetworkError
+  > {
+    return await fetch("/venues/\(id)/performances", dateRange: dateRange)
   }
 
 }

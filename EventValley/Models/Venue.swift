@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Venue: Codable, Identifiable {
+struct Venue: Codable, Identifiable, Hashable {
   let id: Int
   let name: String
   let sortId: Int
