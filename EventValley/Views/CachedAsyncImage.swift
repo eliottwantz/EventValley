@@ -74,11 +74,13 @@ extension CachedAsyncImage {
     transaction: Transaction = Transaction(),
     @ViewBuilder content: @escaping (Image) -> I,
     @ViewBuilder placeholder: @escaping () -> P
-  ) where Content == _ConditionalContent<I, P> {
+  ) where Content == _ConditionalContent<_ConditionalContent<I, Image>, P> {
     self.init(url: url, scale: scale, transaction: transaction) { phase in
       switch phase {
       case .success(let image):
         content(image)
+        case .failure:
+          Image(systemName: "exclamationmark.triangle")
       default:
         placeholder()
       }

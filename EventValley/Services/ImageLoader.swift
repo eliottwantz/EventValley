@@ -23,6 +23,8 @@ actor ImageLoader {
     )
     configuration.urlCache = urlCache
     configuration.requestCachePolicy = .useProtocolCachePolicy
+    configuration.timeoutIntervalForRequest = 10.0
+    configuration.timeoutIntervalForResource = 10.0
 
     let cacheDirectory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
     print("Cache directory: \(cacheDirectory)")
