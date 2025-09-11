@@ -82,7 +82,9 @@ struct VenueListView: View {
           .navigationTransition(.zoom(sourceID: venue.id, in: namespace))
       }
       .task {
+        guard !venueViewModel.hasDoneInitialFetch else { return }
         await venueViewModel.fetchVenues()
+        venueViewModel.hasDoneInitialFetch = true
       }
     }
   }

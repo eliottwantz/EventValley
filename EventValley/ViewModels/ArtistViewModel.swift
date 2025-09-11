@@ -16,6 +16,7 @@ class ArtistViewModel {
   var searchText = ""
   var selectedGenre: String?
 
+  var hasDoneInitialFetch = false
   var isLoading = false
   var isLoadingPerformances = false
   var error: NetworkError?
@@ -51,6 +52,7 @@ class ArtistViewModel {
 
   @MainActor
   func fetchArtists() async {
+    print("Fetching ARTISTS...")
     isLoading = true
     defer { isLoading = false }
 

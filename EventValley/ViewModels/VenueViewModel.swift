@@ -15,6 +15,7 @@ class VenueViewModel {
   var selectedVenue: Venue?
   var searchText = ""
 
+  var hasDoneInitialFetch = false
   var isLoading = false
   var isLoadingPerformances = false
   var error: NetworkError?
@@ -38,6 +39,7 @@ class VenueViewModel {
 
   @MainActor
   func fetchVenues() async {
+    print("Fetching VENUES...")
     isLoading = true
     defer { isLoading = false }
 

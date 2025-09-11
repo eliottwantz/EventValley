@@ -109,7 +109,9 @@ struct ArtistListView: View {
           .navigationTransition(.zoom(sourceID: artist.id, in: namespace))
       }
       .task {
+        guard !artistViewModel.hasDoneInitialFetch else { return }
         await artistViewModel.fetchArtists()
+        artistViewModel.hasDoneInitialFetch = true
       }
     }
   }
