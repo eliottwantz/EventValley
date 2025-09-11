@@ -12,6 +12,8 @@ struct VenueListView: View {
   @Namespace private var namespace
 
   var body: some View {
+    @Bindable var venueViewModel = venueViewModel
+
     NavigationStack {
       VStack {
         if venueViewModel.isLoading {
@@ -34,13 +36,13 @@ struct VenueListView: View {
               }
             }
           }
-        } else if venueViewModel.venues.isEmpty {
+        } else if venueViewModel.filteredVenues.isEmpty {
           ContentUnavailableView {
             Label("No venues found", systemImage: "mappin.and.ellipse")
           }
         } else {
           List {
-            ForEach(venueViewModel.venues) { venue in
+            ForEach(venueViewModel.filteredVenues) { venue in
               NavigationLink(value: venue) {
                 HStack(spacing: 12) {
                   CachedAsyncImage(url: venue.imageUrl) { image in
@@ -74,6 +76,7 @@ struct VenueListView: View {
         }
       }
       .navigationTitle("Venues")
+      .searchable(text: $venueViewModel.searchText, prompt: "Search venues")
       .navigationDestination(for: Venue.self) { venue in
         VenuePerformancesView(venue: venue)
           .navigationTransition(.zoom(sourceID: venue.id, in: namespace))

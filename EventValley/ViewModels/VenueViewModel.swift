@@ -13,6 +13,7 @@ class VenueViewModel {
   var venues = [Venue]()
   var venuePerformances = [VenuePerformance]()
   var selectedVenue: Venue?
+  var searchText = ""
 
   var isLoading = false
   var isLoadingPerformances = false
@@ -20,6 +21,16 @@ class VenueViewModel {
   var performanceNetworkError: NetworkError?
 
   private let apiService: APIServiceProtocol
+
+  var filteredVenues: [Venue] {
+    if searchText.isEmpty {
+      return venues
+    } else {
+      return venues.filter { venue in
+        venue.name.localizedCaseInsensitiveContains(searchText)
+      }
+    }
+  }
 
   init(apiService: APIServiceProtocol = APIService()) {
     self.apiService = apiService

@@ -13,6 +13,7 @@ class ArtistViewModel {
   var artists = [Artist]()
   var artistPerformances = [ArtistPerformance]()
   var selectedArtist: Artist?
+  var searchText = ""
 
   var isLoading = false
   var isLoadingPerformances = false
@@ -20,6 +21,17 @@ class ArtistViewModel {
   var performanceNetworkError: NetworkError?
 
   private let apiService: APIServiceProtocol
+
+  var filteredArtists: [Artist] {
+    if searchText.isEmpty {
+      return artists
+    } else {
+      return artists.filter { artist in
+        artist.name.localizedCaseInsensitiveContains(searchText)
+          || artist.genre.localizedCaseInsensitiveContains(searchText)
+      }
+    }
+  }
 
   init(apiService: APIServiceProtocol = APIService()) {
     self.apiService = apiService

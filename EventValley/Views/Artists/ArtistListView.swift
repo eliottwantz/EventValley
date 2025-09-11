@@ -12,6 +12,8 @@ struct ArtistListView: View {
   @Namespace private var namespace
 
   var body: some View {
+    @Bindable var artistViewModel = artistViewModel
+
     NavigationStack {
       VStack {
         if artistViewModel.isLoading {
@@ -34,13 +36,13 @@ struct ArtistListView: View {
               }
             }
           }
-        } else if artistViewModel.artists.isEmpty {
+        } else if artistViewModel.filteredArtists.isEmpty {
           ContentUnavailableView {
             Label("No artists found", systemImage: "music.microphone")
           }
         } else {
           List {
-            ForEach(artistViewModel.artists) { artist in
+            ForEach(artistViewModel.filteredArtists) { artist in
               NavigationLink(value: artist) {
                 HStack(spacing: 12) {
                   CachedAsyncImage(url: artist.imageUrl) { image in
@@ -78,6 +80,7 @@ struct ArtistListView: View {
         }
       }
       .navigationTitle("Artists")
+      .searchable(text: $artistViewModel.searchText, prompt: "Search artists or genres")
       .navigationDestination(for: Artist.self) { artist in
         ArtistPerformancesView(artist: artist)
           .navigationTransition(.zoom(sourceID: artist.id, in: namespace))
