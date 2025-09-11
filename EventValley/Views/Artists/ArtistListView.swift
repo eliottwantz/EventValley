@@ -87,7 +87,11 @@ struct ArtistListView: View {
             Button {
               artistViewModel.selectedGenre = nil
             } label: {
-              Label("All Genres", systemImage: artistViewModel.selectedGenre == nil ? "checkmark" : "")
+              if artistViewModel.selectedGenre == nil {
+                Label("All Genres", systemImage: "checkmark")
+              } else {
+                Text("All Genres")
+              }
             }
 
             Divider()
@@ -96,7 +100,11 @@ struct ArtistListView: View {
               Button {
                 artistViewModel.selectedGenre = genre
               } label: {
-                Label(genre, systemImage: artistViewModel.selectedGenre == genre ? "checkmark" : "")
+                if artistViewModel.selectedGenre == genre {
+                  Label(genre, systemImage: "checkmark")
+                } else {
+                  Text(genre)
+                }
               }
             }
           } label: {

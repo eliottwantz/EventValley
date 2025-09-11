@@ -79,8 +79,8 @@ extension CachedAsyncImage {
       switch phase {
       case .success(let image):
         content(image)
-        case .failure:
-          Image(systemName: "exclamationmark.triangle")
+      case .failure:
+        Image(systemName: "exclamationmark.triangle")
       default:
         placeholder()
       }
